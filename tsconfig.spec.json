@@ -1,14 +1,31 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+// Principal funcionalidade: configurar o TypeScript especificamente para os arquivos de testes automatizados do projeto.
+
+/* Para aprender mais sobre arquivos de configuração do TypeScript:
+  https://www.typescriptlang.org/docs/handbook/tsconfig-json.html */
+
+/* Para aprender mais sobre as opções de configuração do compilador Angular:
+  https://angular.dev/reference/configs/angular-compiler-options */
+
 {
+  // Utiliza como base as configurações do arquivo tsconfig.json:
   "extends": "./tsconfig.json",
+
+  // Define configurações específicas do compilador TypeScript:
   "compilerOptions": {
+
+    // Informa quais tipos de definições globais estarão disponíveis:
     "types": [
+      // Disponibiliza as definições globais do Vitest para os testes:
       "vitest/globals"
     ]
   },
+  // Define quais arquivos devem ser incluídos nessa configuração:
   "include": [
+
+    // Inclui os arquivos de declaração de tipos (.d.ts) dentro da pasta src:
     "src/**/*.d.ts",
+
+    // Inclui os arquivos de testes (.spec.ts) dentro da pasta src:
     "src/**/*.spec.ts"
   ]
 }

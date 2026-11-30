@@ -1,30 +1,73 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+// Principal funcionalidade: definir as configurações gerais do TypeScript e do compilador Angular no projeto.
+
+/* Para aprender mais sobre arquivos de configuração do TypeScript:
+  https://www.typescriptlang.org/docs/handbook/tsconfig-json.html */
+
+/* Para aprender mais sobre as opções de configuração do compilador Angular:
+  https://angular.dev/reference/configs/angular-compiler-options */
+
 {
+  // Desativa a compilação automática ao salvar os arquivos:
   "compileOnSave": false,
+
+  // Define as configurações do compilador TypeScript:
   "compilerOptions": {
+
+    // Exige que métodos que sobrescrevem outros sejam identificados corretamente:
     "noImplicitOverride": true,
+
+    // Exige o uso de colchetes para acessar propriedades definidas por índices:
     "noPropertyAccessFromIndexSignature": true,
+
+    // Exige que todas as partes de uma função retornem um valor quando necessário:
     "noImplicitReturns": true,
+
+    // Impede que um caso de switch continue executando no próximo sem uma interrupção explícita:
     "noFallthroughCasesInSwitch": true,
+
+    // Ignora a verificação dos tipos dentro de arquivos de bibliotecas externas:
     "skipLibCheck": true,
+
+    // Permite que cada arquivo seja compilado separadamente:
     "isolatedModules": true,
+
+    // Permite utilizar decoradores, como o @Component do Angular:
     "experimentalDecorators": true,
+
+    // Utiliza funções auxiliares externas para evitar repetir código gerado pelo compilador:
     "importHelpers": true,
+
+    // Define a versão do JavaScript utilizada como destino da compilação:
     "target": "ES2022",
+
+    // Define como os módulos serão tratados durante a compilação:
     "module": "preserve"
   },
+
+  // Define configurações específicas do compilador Angular:
   "angularCompilerOptions": {
+
+    // Desativa o formato antigo de identificação de mensagens de tradução:
     "enableI18nLegacyMessageIdFormat": false,
+
+    // Exige verificações mais rigorosas nos parâmetros de injeção de dependência:
     "strictInjectionParameters": true,
+
+    // Exige verificações mais rigorosas no acesso aos modificadores de acesso dos inputs:
     "strictInputAccessModifiers": true
   },
+
+  // Não indica arquivos diretamente para compilação neste arquivo:
   "files": [],
+
+  // Informa outros arquivos de configuração TypeScript que serão utilizados:
   "references": [
     {
+      // Referencia as configurações da aplicação:
       "path": "./tsconfig.app.json"
     },
     {
+      // Referencia as configurações dos testes:
       "path": "./tsconfig.spec.json"
     }
   ]

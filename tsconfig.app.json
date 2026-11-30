@@ -1,14 +1,33 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+// Principal funcionalidade: configurar o TypeScript para os arquivos da aplicação Angular, excluindo os arquivos de testes.
+
+/* Para aprender mais sobre arquivos de configuração do TypeScript:
+  https://www.typescriptlang.org/docs/handbook/tsconfig-json.html */
+
+/* Para aprender mais sobre as opções de configuração do compilador Angular:
+  https://angular.dev/reference/configs/angular-compiler-options */
+
 {
+  // Utiliza como base as configurações do arquivo tsconfig.json:
   "extends": "./tsconfig.json",
+
+  // Define configurações específicas do compilador TypeScript:
   "compilerOptions": {
+
+    // Não adiciona definições de tipos globais extras:
     "types": []
   },
+
+  // Define quais arquivos TypeScript serão incluídos nessa configuração:
   "include": [
+
+    // Inclui todos os arquivos .ts dentro da pasta src e suas subpastas:
     "src/**/*.ts"
   ],
+
+  // Define quais arquivos devem ficar de fora dessa configuração:
   "exclude": [
+
+    // Exclui os arquivos de teste (.spec.ts) da compilação principal:
     "src/**/*.spec.ts"
   ]
 }

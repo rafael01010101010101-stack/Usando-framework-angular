@@ -1,0 +1,158 @@
+/* Personalizando o fundo e o posicionamento da aplicação */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Personalizando o cartão principal da calculadora */
+main {
+  background-color: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+
+  /* Faz o cartão aparecer suavemente ao carregar a página */
+  animation: aparecer 0.8s ease-out;
+}
+
+/* Personalizando o título principal */
+h1 {
+  color: #333;
+  text-align: center;
+  font-size: 28px;
+  margin-top: 0;
+  margin-bottom: 15px;
+
+  /* Faz o título subir enquanto aparece */
+  animation: subir 0.6s ease-out 0.1s both;
+}
+
+/* Personalizando o parágrafo de orientação */
+p {
+  color: #666;
+  text-align: center;
+  margin-bottom: 30px;
+
+  /* Faz o parágrafo aparecer depois do título */
+  animation: subir 0.6s ease-out 0.2s both;
+}
+
+/* Organizando os campos de entrada */
+main div {
+  margin-bottom: 20px;
+}
+
+/* Faz o primeiro campo aparecer suavemente */
+main div:first-of-type {
+  animation: subir 0.6s ease-out 0.3s both;
+}
+
+/* Faz o segundo campo aparecer suavemente */
+main div:last-of-type {
+  animation: subir 0.6s ease-out 0.4s both;
+}
+
+/* Personalizando os textos dos campos */
+label {
+  display: block;
+  color: #444;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* Personalizando os campos para digitar os números */
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* Alterando a borda quando o usuário seleciona um campo */
+input:focus {
+  border-color: #667eea;
+}
+
+/* Personalizando o botão de soma */
+button {
+  width: 100%;
+  padding: 13px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+  /* Faz o botão aparecer depois dos campos */
+  animation: subir 0.6s ease-out 0.5s both;
+}
+
+/* Alterando a cor do botão quando o mouse passa por cima */
+button:hover {
+  background-color: #5266d5;
+}
+
+/* Personalizando a área onde o resultado é exibido */
+h2 {
+  text-align: center;
+  color: #4b55bd;
+  background-color: #f0f1ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 0;
+
+  /* Faz o resultado aumentar enquanto aparece */
+  animation: resultadoAnimado 0.7s ease-out;
+}
+
+/* Criando uma animação para o elemento aparecer suavemente */
+@keyframes aparecer {
+  from {
+    opacity: 0; /* Começa totalmente transparente */
+  }
+
+  to {
+    opacity: 1; /* Termina totalmente visível */
+  }
+}
+
+/* Criando uma animação para o elemento subir enquanto aparece */
+@keyframes subir {
+  from {
+    opacity: 0; /* Começa invisível */
+    transform: translateY(20px); /* Começa 20px abaixo da posição original */
+  }
+
+  to {
+    opacity: 1; /* Termina visível */
+    transform: translateY(0); /* Volta para a posição original */
+  }
+}
+
+/* Criando uma animação especial para o resultado da soma */
+@keyframes resultadoAnimado {
+  from {
+    opacity: 0; /* Começa invisível */
+    transform: scale(0.8); /* Começa com 80% do tamanho */
+  }
+
+  to {
+    opacity: 1; /* Termina visível */
+    transform: scale(1); /* Termina com 100% do tamanho */
+  }
+}
